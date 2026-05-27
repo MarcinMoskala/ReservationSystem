@@ -35,10 +35,11 @@ import coil3.compose.AsyncImage
 import com.example.reservationsystem.R
 import com.example.reservationsystem.ui.theme.ReservationSystemTheme
 
+@Preview
 @Composable
 fun SelectCarScreen(
     viewModel: SelectCarViewModel = hiltViewModel(),
-    onNext: (carId: String) -> Unit,
+    onNext: (carId: String) -> Unit = {},
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
@@ -170,14 +171,6 @@ private fun EmptySelectCarScreen() {
         color = MaterialTheme.colorScheme.onSurface,
     )
 }
-
-
-data class CarUi(
-    val id: String,
-    val name: String,
-    val imageUrl: String,
-    val description: String,
-)
 
 @Preview
 @Preview(name = "Dark", uiMode = Configuration.UI_MODE_NIGHT_YES)
