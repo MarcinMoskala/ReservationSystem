@@ -1,10 +1,14 @@
 package com.example.reservationsystem.data
 
+import kotlinx.coroutines.delay
 import javax.inject.Inject
 
 class CarRepository @Inject constructor() {
 
-    fun getCars(): List<Car> = mockedCars
+    suspend fun getCars(): List<Car> {
+        delay(1000)
+        return mockedCars
+    }
 
     private companion object {
         val mockedCars = listOf(
